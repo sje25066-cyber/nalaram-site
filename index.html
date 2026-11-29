@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>날아람 · 콘텐츠를 문의로 잇는 마케터</title>
+  <meta name="description" content="직접 채널을 키우고 브랜드 콘텐츠를 만드는 마케터 날아람의 1:1 컨설팅, 강의와 전자책, 운영 채널, 협업 문의를 한곳에서 확인하세요." />
+  <meta property="og:title" content="날아람 · 콘텐츠를 문의로 잇는 마케터" />
+  <meta property="og:description" content="지금 올리고 있는 콘텐츠를 함께 보고, 다음에 무엇을 만들고 어떻게 문의로 연결할지 구체적으로 잡아드려요." />
+  <meta property="og:type" content="website" />
+  <!-- TODO: 공개 후 og:image(대표 이미지)와 og:url을 추가하세요 -->
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- 미리보기 모드 안내 (index.html?preview=1 일 때만 표시) -->
+  <div class="preview-banner" id="previewBanner" hidden>
+    <strong>미리보기 모드</strong> 점선으로 표시된 곳은 script.js의 <code>SITE</code> 값이 비어 있어서 공개 화면에서는 숨겨지는 자리예요.
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="날아람 처음으로">날아람<span class="logo-dot" aria-hidden="true"></span></a>
+
+      <nav class="site-nav" id="siteNav" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="#worries">고민</a></li>
+          <li><a href="#consulting">1:1 컨설팅</a></li>
+          <li><a href="#reviews">후기</a></li>
+          <li><a href="#products">강의·전자책</a></li>
+          <li><a href="#about">소개</a></li>
+          <li><a href="#channels">채널</a></li>
+          <li><a href="#contact">문의</a></li>
+        </ul>
+        <a href="#consulting" class="btn btn-primary nav-mobile-cta">1:1 컨설팅 보기</a>
+      </nav>
+
+      <a href="#consulting" class="btn btn-primary btn-sm header-cta">1:1 컨설팅</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="메뉴 열기">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. 첫 화면 -->
+    <section class="hero band band-paper" aria-labelledby="heroTitle">
+      <div class="container hero-grid" id="heroGrid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>프리랜서 마케터 · 크리에이터 날아람</p>
+          <h1 id="heroTitle" class="hero-title">콘텐츠는 꾸준히 올리는데,<br /> 왜 문의는 안 올까요?</h1>
+          <p class="hero-lead">안녕하세요, 직접 채널을 키우고 브랜드 콘텐츠를 만드는 마케터 날아람입니다. 지금 올리고 있는 콘텐츠를 함께 보고, 다음에 무엇을 만들고 어떻게 문의로 연결할지 구체적으로 잡아드려요.</p>
+          <div class="btn-row">
+            <a href="#consulting" class="btn btn-primary btn-lg">1:1 컨설팅 보기</a>
+            <a href="#channels" class="btn btn-secondary btn-lg">날아람 콘텐츠 보기</a>
+          </div>
+        </div>
+        <!-- 프로필 사진: SITE.profile.heroPhoto 에 경로 입력 (예: "assets/profile.jpg") -->
+        <figure class="hero-photo" data-photo="profile.heroPhoto" data-missing-label="프로필 사진 (SITE.profile.heroPhoto)">
+          <img alt="" loading="eager" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 운영 채널 띠 (와이어프레임의 파트너 로고 자리) -->
+    <section class="channel-strip band band-paper" id="channelStrip" aria-label="운영 중인 채널">
+      <div class="container strip-inner">
+        <p class="strip-label">운영 중인 채널</p>
+        <ul class="strip-list" id="stripList"></ul>
+      </div>
+    </section>
+
+    <!-- 2. 이런 고민을 같이 풀어요 -->
+    <section class="section band band-soft" id="worries" aria-labelledby="worriesTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-num">01</p>
+          <h2 id="worriesTitle">이런 고민을 같이 풀어요</h2>
+        </header>
+        <div class="worry-grid">
+          <article class="worry-card">
+            <span class="worry-index">조회수 이후</span>
+            <h3>조회수는 나오는데<br />문의가 없어요</h3>
+            <p>보는 사람은 있는데 연락이 오지 않는다면, 콘텐츠와 문의 사이에 다음 행동이 빠져 있을 때가 많아요. 프로필부터 캡션 끝까지 사람이 따라올 길을 같이 점검해요.</p>
+          </article>
+          <article class="worry-card">
+            <span class="worry-index">기획과 발행</span>
+            <h3>아이디어는 많은데<br />발행까지 안 가요</h3>
+            <p>메모장에 쌓인 아이디어를 실제로 올릴 수 있는 형태로 정리해요. 무엇부터 만들지, 한 편을 어디까지 다듬으면 충분한지 기준을 잡아요.</p>
+          </article>
+          <article class="worry-card">
+            <span class="worry-index">서비스 연결</span>
+            <h3>내 서비스와 콘텐츠가<br />따로 놀아요</h3>
+            <p>반응이 좋은 콘텐츠가 파는 서비스로 이어지지 않는다면 주제를 고르는 기준부터 다시 봐요. 콘텐츠를 본 사람이 서비스를 궁금해하도록 연결해요.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 1:1 컨설팅 -->
+    <section class="section band band-paper" id="consulting" aria-labelledby="consultingTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-num">02</p>
+          <h2 id="consultingTitle">1:1 컨설팅</h2>
+          <p class="section-lead">지금 운영 중인 채널과 콘텐츠를 같이 보면서, 다음에 만들 것과 문의로 이어지는 흐름을 구체적으로 정리해요.</p>
+        </header>
+
+        <div class="consult-layout">
+          <div class="consult-block">
+            <h3 class="block-title">이런 분께 추천해요</h3>
+            <ul class="check-list">
+              <li>콘텐츠는 꾸준히 올리는데 문의나 신청으로 이어지지 않는 1인 사업자, 프리랜서</li>
+              <li>매번 무엇을 올려야 할지 막혀서 발행이 자꾸 밀리는 분</li>
+              <li>서비스는 있는데 콘텐츠로 어떻게 보여줘야 할지 모르겠는 분</li>
+            </ul>
+          </div>
+
+          <div class="consult-block">
+            <h3 class="block-title">상담은 이렇게 진행돼요</h3>
+            <!-- TODO: 실제 진행 방식에 맞게 단계를 수정하세요 -->
+            <ol class="step-list">
+              <li><strong>신청</strong><span>운영 중인 채널과 지금 고민을 신청서에 적어주세요.</span></li>
+              <li><strong>사전 확인</strong><span>상담 전에 보내주신 채널과 콘텐츠를 미리 살펴봐요.</span></li>
+              <li><strong>1:1 상담</strong><span>콘텐츠를 같이 보면서 막힌 지점과 바꿀 부분을 짚어요.</span></li>
+              <li><strong>실행 정리</strong><span>다음에 만들 콘텐츠와 문의 동선을 바로 실행할 수 있게 정리해요.</span></li>
+            </ol>
+          </div>
+
+          <div class="consult-block">
+            <h3 class="block-title">함께 보는 범위</h3>
+            <ul class="scope-list">
+              <li><strong>채널·프로필 점검</strong><span>처음 들어온 사람이 무엇을 하는 사람인지 바로 알 수 있는지</span></li>
+              <li><strong>콘텐츠 주제와 다음 기획</strong><span>반응이 온 콘텐츠를 기준으로 다음에 만들 것</span></li>
+              <li><strong>문의로 이어지는 동선</strong><span>프로필 링크, 캡션, 고정 게시물에서 신청까지의 흐름</span></li>
+            </ul>
+          </div>
+
+          <!-- 가격·시간·방식·일정: SITE.consulting 값이 있는 항목만 표시 -->
+          <dl class="info-table" id="consultInfo" data-missing-label="가격·시간·진행 방식·일정 (SITE.consulting)"></dl>
+        </div>
+
+        <div class="cta-line">
+          <a class="btn btn-primary btn-lg" data-action="consulting" data-missing-label="신청폼 URL 또는 이메일 필요">1:1 컨설팅 신청하기</a>
+          <p class="cta-note" id="consultNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 컨설팅 후기 -->
+    <section class="section band band-soft" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-num">03</p>
+          <h2 id="reviewsTitle">컨설팅 후기</h2>
+          <p class="section-lead">처음 고민부터 실제로 바뀐 점까지, 상담을 받은 분들의 이야기예요.</p>
+        </header>
+      </div>
+      <div class="review-track" id="reviewTrack" tabindex="0" aria-label="컨설팅 후기 목록"></div>
+      <div class="container">
+        <div class="cta-line">
+          <a class="btn btn-primary btn-lg" data-action="consulting" data-missing-label="신청폼 URL 또는 이메일 필요">나도 상담 신청하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 강의와 전자책 -->
+    <section class="section band band-paper" id="products" aria-labelledby="productsTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-num">04</p>
+          <h2 id="productsTitle">강의와 전자책</h2>
+          <p class="section-lead">혼자서 차근차근 해보고 싶다면 강의와 전자책으로 시작해 보세요.</p>
+        </header>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. 날아람 소개 -->
+    <section class="section band band-soft" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid" id="aboutGrid">
+        <figure class="about-photo" data-photo="profile.aboutPhoto" data-missing-label="소개용 사진 (SITE.profile.aboutPhoto)">
+          <img alt="" loading="lazy" />
+        </figure>
+        <div class="about-body">
+          <header class="section-head">
+            <p class="section-num">05</p>
+            <h2 id="aboutTitle">날아람을 소개해요</h2>
+            <p class="section-lead">직접 채널을 운영하고, 브랜드 콘텐츠를 만들고, 그 과정에서 배운 것을 나누고 있어요.</p>
+          </header>
+
+          <h3 class="block-title">걸어온 길</h3>
+          <ol class="timeline" id="timeline"></ol>
+
+          <h3 class="block-title">콘텐츠를 볼 때 생각하는 것</h3>
+          <ul class="view-list" id="viewList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 채널 모아보기 -->
+    <section class="section band band-paper" id="channels" aria-labelledby="channelsTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-num">06</p>
+          <h2 id="channelsTitle">채널 모아보기</h2>
+          <p class="section-lead">날아람이 직접 운영하는 채널이에요. 편한 곳에서 만나요.</p>
+        </header>
+        <div class="channel-grid" id="channelGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. 문의 -->
+    <section class="section band band-soft" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-num">07</p>
+          <h2 id="contactTitle">문의하기</h2>
+          <p class="section-lead">문의 내용에 맞는 곳으로 연락해 주세요.</p>
+        </header>
+        <div class="contact-grid">
+          <article class="contact-col is-featured" data-contact="consulting">
+            <h3>1:1 컨설팅</h3>
+            <p>내 채널과 콘텐츠를 같이 보고 다음 방향을 잡고 싶다면.</p>
+            <a class="btn btn-primary" data-action="consulting" data-missing-label="신청폼 URL 또는 이메일 필요">컨설팅 신청하기</a>
+          </article>
+          <article class="contact-col" data-contact="collab">
+            <h3>브랜드 광고·협업</h3>
+            <p>채널 광고, 브랜드 콘텐츠 제작 협업을 제안하고 싶다면.</p>
+            <a class="btn btn-secondary" data-action="collab" data-missing-label="협업폼 URL 또는 이메일 필요">협업 문의하기</a>
+          </article>
+          <article class="contact-col" data-contact="lecture">
+            <h3>강의·출강</h3>
+            <p>기관, 기업, 모임에서 강의나 출강을 요청하고 싶다면.</p>
+            <a class="btn btn-secondary" data-action="lecture" data-missing-label="출강폼 URL 또는 이메일 필요">강의 문의하기</a>
+          </article>
+        </div>
+        <p class="contact-email" id="contactEmail" data-missing-label="이메일 (SITE.contact.email)"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer band band-paper">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="logo">날아람</a>
+        <p>콘텐츠를 문의로 잇는 마케터 · 크리에이터</p>
+      </div>
+      <ul class="footer-links" id="footerLinks" aria-label="날아람 채널"></ul>
+    </div>
+    <div class="container footer-fine">
+      <span>© <span id="year">2026</span> 날아람</span>
+      <a href="#top">맨 위로 ↑</a>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 신청 바 -->
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <a class="btn btn-primary btn-block" data-action="consulting" tabindex="-1">1:1 컨설팅 신청하기</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
