@@ -10,7 +10,7 @@ A one-page personal brand site for 날아람, a freelance marketer and creator. 
 
 - Open `index.html` directly in a browser. No server is needed.
 - Open `index.html?preview=1` for **preview mode**. It shows every slot whose value is empty in `SITE` as a dashed box labelled with the missing key, and shows a banner at the top. Use it to check layout before real content exists.
-- Fonts come from CDNs (Google Fonts for Noto Serif KR, jsDelivr for Pretendard), so offline rendering falls back to system fonts.
+- The only webfont is Pretendard from jsDelivr, so offline rendering falls back to system fonts.
 
 ## Architecture: content is data, the HTML is a shell
 
@@ -28,17 +28,27 @@ DOM nodes are built with the small `h(tag, attrs, ...children)` helper using tex
 
 The mobile sticky bottom CTA (`#stickyCta`) shows only after the hero scrolls out, while the contact section is off screen and the menu is closed (`updateSticky()`). The CSS hides it at ≥960px.
 
+`script.js` exposes `window.NalaramSite = { actionUrl, isWebUrl, isEmail }` for the chatbot, and toggles `body.sticky-on` while the sticky bar is visible.
+
+## Chatbot (`chatbot.js`, `chatbot.css`)
+
+A floating "질문하기" launcher opens a chat panel. On mobile the panel is a bottom sheet, and from 640px up it is a 380px window. `chatbot.js` loads after `script.js` and reads the global `SITE`, so its answers follow the same data.
+- Answers currently come from rules. `answerByRules()` scores each entry in `INTENTS` by counting keyword hits in the question with spaces stripped, multiplies by the intent's `weight`, and falls back to `fallback()` if nothing matches. To add a topic, add an intent with keywords and an `answer()` that returns `{ text: [...], links: [...] }`.
+- `getAnswer()` is the swap point for a real LLM. Never put an API key in the browser: call a server or serverless proxy that holds the key.
+- Answers follow the same content rule. Missing prices and schedules are reported as "not yet published", and reviews with `sample: true` are never described as real.
+- `window.NalaramChat.answerByRules` is exposed for testing intent routing.
+
 ## Content rule (from the comments in script.js)
 
 Do not invent prices, schedules, reviews, metrics or URLs. Leave unconfirmed values empty, because the hide-when-empty behaviour exists so the page never shows placeholder or fake data. The `perspectives` copy in `SITE.about` is a draft for the owner to rewrite. Remaining `TODO`s are owner-supplied values plus `og:image`/`og:url` in `<head>`.
 
 ## Styling
 
-`styles.css` is mobile-first, with `min-width` breakpoints at 480, 640, 768, 900, 960 and 1080px. It uses a design-token approach in `:root`:
-- an ivory background ladder (`--paper` → `--paper-soft` → `--paper-tint` → `--paper-warm`) applied as `.band-*` classes, so sections are separated by tone, not shadows
-- one dark `.band-ink` section, used for contact
-- charcoal buttons with a 4px radius, 8px cards
-- a single terracotta accent, `--point`
-- serif headings, sans body text
+`styles.css` is mobile-first, with `min-width` breakpoints at 480, 640, 768, 900, 960 and 1024px. It follows a Supabase-style system, with tokens in `:root`:
+- a white canvas. Sections alternate between `.band-paper` (`#fff`) and `.band-soft` (`#fafafa` with hairline borders)
+- a single emerald accent, `--primary` `#3ecf8e`. It is used only for filled CTAs (with near-black text, never white) and small dot accents
+- 6px button radius, and 12px cards with a 1px `--hairline` border. Shadows are limited to `--shadow-1` and `--shadow-2`
+- Pretendard throughout. Display headings use weight 500 with negative letter-spacing, and never go above 500
+- the dark `--canvas-night` is used only for the featured contact card, the chat launcher and user chat bubbles
 
-Keep new sections on this ladder, and don't add more accent colours or shadows.
+Don't add more accent colours.

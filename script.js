@@ -494,6 +494,7 @@ const SITE = {
     if (!bar || link.hidden || !link.getAttribute("href")) return;
     const show = pastHero && !contactVisible && !document.body.classList.contains("menu-open");
     bar.classList.toggle("is-visible", show);
+    document.body.classList.toggle("sticky-on", show); // 챗봇 버튼 위치 보정용
     bar.setAttribute("aria-hidden", String(!show));
     link.tabIndex = show ? 0 : -1;
   }
@@ -547,6 +548,9 @@ const SITE = {
     setupMenu();
     setupScroll();
   }
+
+  // 챗봇(chatbot.js)이 같은 신청·문의 링크 규칙을 쓰도록 공개
+  window.NalaramSite = { actionUrl, isWebUrl, isEmail };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

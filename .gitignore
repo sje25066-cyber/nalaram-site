@@ -1,0 +1,9 @@
+# 비밀 키 (.env, Vercel이 만든 .env.local 포함)
+.env*
+!.env.example
+
+# Vercel 로컬 설정
+.vercel
+
+# 도구 작업 기록
+.omc/
